@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../models/media_item.dart';
-import '../services/tmdb_service.dart';
 import 'home_screen.dart';
 import 'details_screen.dart';
 import 'settings_screen.dart';
@@ -70,7 +69,7 @@ class _BottomDock extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(26),
         border: Border.all(color: const Color(0xFFE7E5E2)),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(.10), blurRadius: 22, offset: const Offset(0, 5))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: .10), blurRadius: 22, offset: const Offset(0, 5))],
       ),
       child: Row(
         children: List.generate(5, (i) => Expanded(
@@ -83,7 +82,7 @@ class _BottomDock extends StatelessWidget {
               decoration: BoxDecoration(
                 color: index == i && i != 2 ? _gold : Colors.transparent,
                 borderRadius: BorderRadius.circular(18),
-                boxShadow: index == i && i != 2 ? [BoxShadow(color: _gold.withOpacity(.25), blurRadius: 12)] : [],
+                boxShadow: index == i && i != 2 ? [BoxShadow(color: _gold.withValues(alpha: .25), blurRadius: 12)] : [],
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -91,7 +90,7 @@ class _BottomDock extends StatelessWidget {
                   if (i == 2)
                     Container(
                       width: 42, height: 42,
-                      decoration: BoxDecoration(color: _ink, shape: BoxShape.circle, boxShadow: [BoxShadow(color: _gold.withOpacity(.25), blurRadius: 12)]),
+                      decoration: BoxDecoration(color: _ink, shape: BoxShape.circle, boxShadow: [BoxShadow(color: _gold.withValues(alpha: .25), blurRadius: 12)]),
                       child: const Icon(Icons.search_rounded, size: 23, color: _gold),
                     )
                   else
@@ -221,7 +220,7 @@ class _DiscoverSuggestions extends StatelessWidget {
         const SizedBox(height: 15),
         Wrap(spacing: 10, runSpacing: 10, children: ['⚔️ Action', '🎭 Drama', '😃 Comedy', '🪐 Sci-Fi', '🕵️ Thriller', '🐉 Fantasy'].map((value) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: BoxDecoration(color: const Color(0xFF1C2431), borderRadius: BorderRadius.circular(16), border: Border.all(color: _gold.withOpacity(.25))),
+          decoration: BoxDecoration(color: const Color(0xFF1C2431), borderRadius: BorderRadius.circular(16), border: Border.all(color: _gold.withValues(alpha: .25))),
           child: Text(value, style: const TextStyle(color: Colors.white)),
         )).toList()),
       ]),
@@ -231,7 +230,7 @@ class _DiscoverSuggestions extends StatelessWidget {
 
 class _DownloadsPage extends StatelessWidget { const _DownloadsPage(); @override Widget build(BuildContext context)=>SafeArea(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Padding(padding:EdgeInsets.fromLTRB(22,20,22,14),child:Text('Downloads',style:TextStyle(color:_ink,fontSize:26,fontWeight:FontWeight.w900))),const Expanded(child:_EmptyState(icon:Icons.download_for_offline_outlined,title:'Nothing downloaded yet',subtitle:'Your offline movies and episodes will appear here.'))])); }
 
-class _ProfilePage extends StatelessWidget { final int savedCount; final VoidCallback onSettings; const _ProfilePage({required this.savedCount,required this.onSettings}); @override Widget build(BuildContext context)=>SafeArea(child:SingleChildScrollView(padding:const EdgeInsets.fromLTRB(20,18,20,24),child:Column(children:[Row(mainAxisAlignment:MainAxisAlignment.end,children:[IconButton(onPressed:onSettings,icon:const Icon(Icons.settings,color:_ink))]),const CircleAvatar(radius:48,backgroundColor:_ink,child:Icon(Icons.person,color:_gold,size:48)),const SizedBox(height:12),const Text('Mohammad Abdollahi',style:TextStyle(color:_ink,fontSize:21,fontWeight:FontWeight.w900)),const SizedBox(height:4),Row(mainAxisAlignment:MainAxisAlignment.center,children:[const Text('Premium Member',style:TextStyle(color:_ink,fontWeight:FontWeight.w700)),const SizedBox(width:5),Icon(Icons.workspace_premium,color:_gold,size:18)]),const SizedBox(height:20),Container(padding:const EdgeInsets.all(18),decoration:BoxDecoration(color:_ink,borderRadius:BorderRadius.circular(22),boxShadow:[BoxShadow(color:_gold.withOpacity(.18),blurRadius:18)]),child:Row(children:[_Stat(value:'124h',label:'Watch Time'),_Stat(value:'48',label:'Movies'),_Stat(value:'8.4',label:'Rating') ])),const SizedBox(height:18),FilledButton(onPressed:(){},style:FilledButton.styleFrom(backgroundColor:_gold,foregroundColor:_ink,minimumSize:const Size(190,48)),child:const Text('View Activity  →',style:TextStyle(fontWeight:FontWeight.w900))),const SizedBox(height:18),_ProfileRow(icon:Icons.bookmark_border,label:'My Watchlist',value:'$savedCount items',onTap:()=>{}),_ProfileRow(icon:Icons.download_outlined,label:'Downloads',onTap:()=>{}),_ProfileRow(icon:Icons.settings_outlined,label:'Settings',onTap:onSettings),_ProfileRow(icon:Icons.help_outline,label:'Help & Support',onTap:(){}),]))); }
+class _ProfilePage extends StatelessWidget { final int savedCount; final VoidCallback onSettings; const _ProfilePage({required this.savedCount,required this.onSettings}); @override Widget build(BuildContext context)=>SafeArea(child:SingleChildScrollView(padding:const EdgeInsets.fromLTRB(20,18,20,24),child:Column(children:[Row(mainAxisAlignment:MainAxisAlignment.end,children:[IconButton(onPressed:onSettings,icon:const Icon(Icons.settings,color:_ink))]),const CircleAvatar(radius:48,backgroundColor:_ink,child:Icon(Icons.person,color:_gold,size:48)),const SizedBox(height:12),const Text('Mohammad Abdollahi',style:TextStyle(color:_ink,fontSize:21,fontWeight:FontWeight.w900)),const SizedBox(height:4),Row(mainAxisAlignment:MainAxisAlignment.center,children:[const Text('Premium Member',style:TextStyle(color:_ink,fontWeight:FontWeight.w700)),const SizedBox(width:5),Icon(Icons.workspace_premium,color:_gold,size:18)]),const SizedBox(height:20),Container(padding:const EdgeInsets.all(18),decoration:BoxDecoration(color:_ink,borderRadius:BorderRadius.circular(22),boxShadow:[BoxShadow(color:_gold.withValues(alpha: .18),blurRadius:18)]),child:Row(children:[_Stat(value:'124h',label:'Watch Time'),_Stat(value:'48',label:'Movies'),_Stat(value:'8.4',label:'Rating') ])),const SizedBox(height:18),FilledButton(onPressed:(){},style:FilledButton.styleFrom(backgroundColor:_gold,foregroundColor:_ink,minimumSize:const Size(190,48)),child:const Text('View Activity  →',style:TextStyle(fontWeight:FontWeight.w900))),const SizedBox(height:18),_ProfileRow(icon:Icons.bookmark_border,label:'My Watchlist',value:'$savedCount items',onTap:()=>{}),_ProfileRow(icon:Icons.download_outlined,label:'Downloads',onTap:()=>{}),_ProfileRow(icon:Icons.settings_outlined,label:'Settings',onTap:onSettings),_ProfileRow(icon:Icons.help_outline,label:'Help & Support',onTap:(){}),]))); }
 class _Stat extends StatelessWidget {final String value,label;const _Stat({required this.value,required this.label});@override Widget build(BuildContext context)=>Expanded(child:Column(children:[Text(value,style:const TextStyle(color:_gold,fontSize:21,fontWeight:FontWeight.w900)),Text(label,style:const TextStyle(color:Colors.white70,fontSize:10))]));}
 class _ProfileRow extends StatelessWidget {final IconData icon;final String label;final String? value;final VoidCallback onTap;const _ProfileRow({required this.icon,required this.label,required this.onTap,this.value});@override Widget build(BuildContext context)=>ListTile(onTap:onTap,leading:Icon(icon,color:_gold),title:Text(label,style:const TextStyle(color:_ink,fontWeight:FontWeight.w700)),subtitle:value==null?null:Text(value!),trailing:const Icon(Icons.chevron_right,color:_ink));}
 
