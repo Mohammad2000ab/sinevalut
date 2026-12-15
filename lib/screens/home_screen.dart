@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../models/media_item.dart';
 import '../services/tmdb_service.dart';
 import '../widgets/media_section.dart';
-import 'details_screen.dart';
 import '../theme/cinevault_theme.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -109,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
       Positioned(left: 20, bottom: 20, right: 18, child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('YOUR NEXT\nFAVORITE STORY', style: TextStyle(
+          Text('YOUR NEXT\nFAVORITE STORY', style: TextStyle(
             fontSize: editorial ? 24 : (layout == 'cyber_grid' ? 29 : 27), height: 1.05, fontWeight: FontWeight.w900, letterSpacing: layout == 'cyber_grid' ? 1.4 : .5)),
           const SizedBox(height: 8),
           const Text('Discover movies and series worth remembering.',
