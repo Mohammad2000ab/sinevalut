@@ -65,11 +65,11 @@ class _PosterCardState extends State<PosterCard>
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(radius),
                 border: Border.all(
-                  color: _pressed ? palette.primary : palette.secondary.withOpacity(layout == 'cyber_grid' ? .8 : .25),
+                  color: _pressed ? palette.primary : palette.secondary.withValues(alpha: layout == 'cyber_grid' ? .8 : .25),
                   width: layout == 'cyber_grid' ? 1.5 : 1,
                 ),
                 boxShadow: _pressed
-                    ? [BoxShadow(color: const Color(0xFFFFC94A).withOpacity(.32), blurRadius: layout == 'cyber_grid' ? 26 : 22)]
+                    ? [BoxShadow(color: const Color(0xFFFFC94A).withValues(alpha: .32), blurRadius: layout == 'cyber_grid' ? 26 : 22)]
                     : [const BoxShadow(color: Colors.black45, blurRadius: 10)],
               ),
               child: Stack(fit: StackFit.expand, children: [
@@ -104,7 +104,7 @@ class _PosterCardState extends State<PosterCard>
   Widget _rating(CineVaultPalette palette, String layout) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
     decoration: BoxDecoration(
-      color: layout == 'ticket' ? palette.surface.withOpacity(.94) : Colors.black.withOpacity(.70),
+      color: layout == 'ticket' ? palette.surface.withValues(alpha: .94) : Colors.black.withValues(alpha: .70),
       borderRadius: BorderRadius.circular(20),
     ),
     child: Row(mainAxisSize: MainAxisSize.min, children: [
