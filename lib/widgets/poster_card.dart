@@ -75,9 +75,9 @@ class _PosterCardState extends State<PosterCard>
               child: Stack(fit: StackFit.expand, children: [
                 if (imageUrl.isNotEmpty)
                   Image.network(imageUrl, fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => _placeholder())
+                    errorBuilder: (_, __, ___) => _placeholder(palette))
                 else
-                  _placeholder(),
+                  _placeholder(palette),
                 DecoratedBox(decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
@@ -115,8 +115,8 @@ class _PosterCardState extends State<PosterCard>
     ]),
   );
 
-  Widget _placeholder() => Container(
-    color: CineVaultThemeController.instance.selected.surface,
+  Widget _placeholder(CineVaultPalette palette) => Container(
+    color: palette.surface,
     child: const Center(child: Icon(Icons.movie_rounded, color: Color(0xFFFFC94A), size: 34)),
   );
 }
