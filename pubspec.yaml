@@ -1,0 +1,43 @@
+name: cinevault
+description: CineVault cinematic movie and series tracker.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/cinevault_icon.png
+
+# Generate CineVault launcher icons for supported platforms.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/cinevault_icon.png"
+  adaptive_icon_background: "#08090D"
+  adaptive_icon_foreground: "assets/icon/cinevault_icon.png"
+  remove_alpha_ios: true
+  web:
+    generate: true
+    image_path: "assets/icon/cinevault_icon.png"
+    background_color: "#08090D"
+    theme_color: "#D99A25"
+  windows:
+    generate: true
+    image_path: "assets/icon/cinevault_icon.png"
+    icon_size: 256
