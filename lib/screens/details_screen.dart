@@ -36,7 +36,7 @@ class DetailsScreen extends StatelessWidget {
               if (image.isNotEmpty) Image.network(image, fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => _fallback())
               else _fallback(),
-              const DecoratedBox(decoration: BoxDecoration(
+              DecoratedBox(decoration: BoxDecoration(
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
                   colors: [Colors.transparent, palette.background], stops: [.35, 1]),
               )),
@@ -81,7 +81,7 @@ class DetailsScreen extends StatelessWidget {
   }
 
   Widget _fallback() => Container(
-    color: palette.surface,
+    color: CineVaultThemeController.instance.selected.surface,
     child: const Center(child: Icon(Icons.movie_rounded, size: 70, color: Color(0xFFFFC94A))),
   );
 }
