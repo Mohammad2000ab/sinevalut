@@ -28,7 +28,7 @@ jobs:
         run: flutter pub get
 
       - name: Analyze
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        run: flutter analyze
 
       - name: Run tests when present
         shell: bash
@@ -62,6 +62,9 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Generate CineVault app icons
+        run: dart run flutter_launcher_icons
 
       - name: Build release APK
         env:
@@ -107,6 +110,9 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Generate CineVault app icons
+        run: dart run flutter_launcher_icons
 
       - name: Build Windows release
         env:
