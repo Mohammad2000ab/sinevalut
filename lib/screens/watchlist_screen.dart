@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../theme/cinevault_theme.dart';
 import '../models/media_item.dart';
 import '../widgets/media_section.dart';
 
