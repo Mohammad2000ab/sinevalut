@@ -39,7 +39,7 @@ class CineVaultPalette {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surface,
-        indicatorColor: primary.withOpacity(.22),
+        indicatorColor: primary.withValues(alpha: .22),
         labelTextStyle: WidgetStateProperty.all(
           const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
         ),
@@ -53,7 +53,7 @@ class CineVaultPalette {
         backgroundColor: surface,
         contentTextStyle: const TextStyle(color: Colors.white),
       ),
-      dividerColor: Colors.white.withOpacity(.09),
+      dividerColor: Colors.white.withValues(alpha: .09),
     );
   }
 }
