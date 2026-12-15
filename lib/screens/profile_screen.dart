@@ -15,7 +15,7 @@ class ProfileScreen extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           gradient: const LinearGradient(colors: [Color(0xFF9B5CFF), Color(0xFFFFC94A)]),
-          boxShadow: [BoxShadow(color: CineVaultThemeController.instance.selected.secondary.withOpacity(.35), blurRadius: 25)],
+          boxShadow: [BoxShadow(color: CineVaultThemeController.instance.selected.secondary.withValues(alpha: .35), blurRadius: 25)],
         ),
         child: const Icon(Icons.person_rounded, size: 54, color: Colors.white),
       )),
