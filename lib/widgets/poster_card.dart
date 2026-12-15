@@ -78,15 +78,15 @@ class _PosterCardState extends State<PosterCard>
                     errorBuilder: (_, __, ___) => _placeholder())
                 else
                   _placeholder(),
-                const DecoratedBox(decoration: BoxDecoration(
+                DecoratedBox(decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Colors.transparent, layout == 'minimal_list' ? Color(0x99000000) : Color(0xE9000000)],
-                    stops: [.35, 1],
+                    colors: [Colors.transparent, layout == 'minimal_list' ? const Color(0x99000000) : const Color(0xE9000000)],
+                    stops: const [.35, 1],
                   ),
                 )),
-                Positioned(left: 8, top: 8, child: _rating()),
+                Positioned(left: 8, top: 8, child: _rating(palette, layout)),
                 Positioned(left: 9, right: 8, bottom: 11, child: Text(
                   widget.item.title,
                   maxLines: 2,
@@ -101,14 +101,14 @@ class _PosterCardState extends State<PosterCard>
     );
   }
 
-  Widget _rating() => Container(
+  Widget _rating(CineVaultPalette palette, String layout) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
     decoration: BoxDecoration(
       color: layout == 'ticket' ? palette.surface.withOpacity(.94) : Colors.black.withOpacity(.70),
       borderRadius: BorderRadius.circular(20),
     ),
     child: Row(mainAxisSize: MainAxisSize.min, children: [
-      const Icon(Icons.star_rounded, color: palette.primary, size: 13),
+      Icon(Icons.star_rounded, color: palette.primary, size: 13),
       const SizedBox(width: 3),
       Text(widget.item.rating.toStringAsFixed(1),
         style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold)),
