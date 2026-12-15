@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/media_item.dart';
+import '../services/tmdb_service.dart';
 import 'home_screen.dart';
 import 'details_screen.dart';
 import 'settings_screen.dart';
