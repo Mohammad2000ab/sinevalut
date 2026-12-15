@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'screens/app_shell.dart';
+import 'services/tmdb_service.dart';
 import 'theme/cinevault_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await CineVaultThemeController.instance.load();
+  await TmdbService.loadSavedKey();
   runApp(const CineVaultApp());
 }
 
