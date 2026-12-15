@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
+import 'package:material_ui/material_ui.dart';
 import '../models/media_item.dart';
 import '../services/tmdb_service.dart';
 import 'home_screen.dart';
