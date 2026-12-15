@@ -34,11 +34,11 @@ class DetailsScreen extends StatelessWidget {
             title: Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis),
             background: Stack(fit: StackFit.expand, children: [
               if (image.isNotEmpty) Image.network(image, fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => _fallback())
-              else _fallback(),
+                errorBuilder: (_, __, ___) => _fallback(palette))
+              else _fallback(palette),
               DecoratedBox(decoration: BoxDecoration(
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, palette.background], stops: [.35, 1]),
+                  colors: [Colors.transparent, palette.background], stops: const [.35, 1]),
               )),
             ]),
           ),
@@ -80,8 +80,8 @@ class DetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget _fallback() => Container(
-    color: CineVaultThemeController.instance.selected.surface,
+  Widget _fallback(CineVaultPalette palette) => Container(
+    color: palette.surface,
     child: const Center(child: Icon(Icons.movie_rounded, size: 70, color: Color(0xFFFFC94A))),
   );
 }
